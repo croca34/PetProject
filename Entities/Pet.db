@@ -1,0 +1,83 @@
+{
+  "name": "Pet",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nombre de la mascota"
+    },
+    "species": {
+      "type": "string",
+      "enum": [
+        "dog",
+        "cat",
+        "other"
+      ],
+      "description": "Especie de la mascota"
+    },
+    "breed": {
+      "type": "string",
+      "description": "Raza de la mascota"
+    },
+    "age": {
+      "type": "number",
+      "description": "Edad en años"
+    },
+    "weight": {
+      "type": "number",
+      "description": "Peso en kg"
+    },
+    "color": {
+      "type": "string",
+      "description": "Color del pelaje"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "URL de la foto de la mascota"
+    },
+    "collar_id": {
+      "type": "string",
+      "description": "ID del collar GPS"
+    },
+    "owner_phone": {
+      "type": "string",
+      "description": "Teléfono del dueño"
+    },
+    "owner_address": {
+      "type": "string",
+      "description": "Dirección del dueño"
+    },
+    "medical_notes": {
+      "type": "string",
+      "description": "Notas médicas importantes"
+    },
+    "current_latitude": {
+      "type": "number",
+      "description": "Latitud actual"
+    },
+    "current_longitude": {
+      "type": "number",
+      "description": "Longitud actual"
+    },
+    "last_update": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Última actualización de ubicación"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "alert",
+        "lost"
+      ],
+      "default": "safe",
+      "description": "Estado actual de la mascota"
+    }
+  },
+  "required": [
+    "name",
+    "species",
+    "collar_id"
+  ]
+}

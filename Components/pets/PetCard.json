@@ -1,0 +1,90 @@
+import React from "react";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Pencil, Trash2, MapPin, Dog, Cat, Bird } from "lucide-react";
+import { format } from "date-fns";
+
+export default function PetCard({ pet, onEdit, onDelete }) {
+  const SpeciesIcon = pet.species === 'dog' ? Dog : pet.species === 'cat' ? Cat : Bird;
+  
+  return (
+    <Card className="overflow-hidden shadow-lg border-slate-200/60 hover:shadow-xl transition-all duration-300 group">
+      <div className="relative h-48 bg-gradient-to-br from-blue-50 to-emerald-50">
+        {pet.photo_url ? (
+          <img 
+            src={pet.photo_url} 
+            alt={pet.name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <SpeciesIcon className="w-20 h-20 text-slate-300" />
+          </div>
+        )}
+        <div className="absolute top-3 right-3">
+          <Badge className={
+            pet.status === 'safe' ? 'bg-green-500' :
+            pet.status === 'alert' ? 'bg-orange-500' :
+            'bg-red-500'
+          }>
+            {pet.status === 'safe' ? 'Seguro' :
+             pet.status === 'alert' ? 'Alerta' : 'Perdido'}
+          </Badge>
+        </div>
+      </div>
+      
+      <CardContent className="p-6">
+        <h3 className="text-xl font-bold text-slate-800 mb-2">{pet.name}</h3>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-slate-500">Especie</span>
+            <span className="font-semibold text-slate-700 capitalize">{pet.species}</span>
+          </div>
+          {pet.breed && (
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-slate-500">Raza</span>
+              <span className="font-semibold text-slate-700">{pet.breed}</span>
+            </div>
+          )}
+          {pet.age && (
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-slate-500">Edad</span>
+              <span className="font-semibold text-slate-700">{pet.age} años</span>
+            </div>
+          )}
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-slate-500">Collar ID</span>
+            <span className="font-mono text-xs font-semibold text-blue-600">{pet.collar_id}</span>
+          </div>
+          {pet.current_latitude && (
+            <div className="flex items-center gap-2 text-sm text-green-600 mt-3">
+              <MapPin className="w-4 h-4" />
+              <span className="font-medium">GPS Activo</span>
+            </div>
+          )}
+        </div>
+      </CardContent>
+      
+      <CardFooter className="p-6 pt-0 flex gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          className="flex-1"
+          onClick={() => onEdit(pet)}
+        >
+          <Pencil className="w-4 h-4 mr-2" />
+          Editar
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          className="text-red-600 hover:bg-red-50 hover:text-red-700"
+          onClick={() => onDelete(pet.id)}
+        >
+          <Trash2 className="w-4 h-4" />
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}

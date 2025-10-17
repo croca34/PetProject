@@ -1,0 +1,186 @@
+import React, { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { X, Save } from "lucide-react";
+
+export default function PetForm({ pet, onSubmit, onCancel, isLoading }) {
+  const [formData, setFormData] = useState(pet || {
+    name: "",
+    species: "dog",
+    breed: "",
+    age: "",
+    weight: "",
+    color: "",
+    photo_url: "",
+    collar_id: "",
+    owner_phone: "",
+    owner_address: "",
+    medical_notes: "",
+    status: "safe"
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit(formData);
+  };
+
+  return (
+    <Card className="shadow-xl border-slate-200/60">
+      <CardHeader className="bg-gradient-to-r from-blue-50 to-emerald-50 border-b border-slate-200/60">
+        <CardTitle className="text-slate-800">
+          {pet ? 'Editar Mascota' : 'Nueva Mascota'}
+        </CardTitle>
+      </CardHeader>
+      <form onSubmit={handleSubmit}>
+        <CardContent className="p-6 space-y-6">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <Label htmlFor="name">Nombre *</Label>
+              <Input
+                id="name"
+                value={formData.name}
+                onChange={(e) => setFormData({...formData, name: e.target.value})}
+                required
+                placeholder="Ej: Max"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="species">Especie *</Label>
+              <Select
+                value={formData.species}
+                onValueChange={(value) => setFormData({...formData, species: value})}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Selecciona especie" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="dog">Perro</SelectItem>
+                  <SelectItem value="cat">Gato</SelectItem>
+                  <SelectItem value="other">Otro</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="breed">Raza</Label>
+              <Input
+                id="breed"
+                value={formData.breed}
+                onChange={(e) => setFormData({...formData, breed: e.target.value})}
+                placeholder="Ej: Labrador"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="collar_id">ID del Collar *</Label>
+              <Input
+                id="collar_id"
+                value={formData.collar_id}
+                onChange={(e) => setFormData({...formData, collar_id: e.target.value})}
+                required
+                placeholder="Ej: COL-001"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="age">Edad (años)</Label>
+              <Input
+                id="age"
+                type="number"
+                value={formData.age}
+                onChange={(e) => setFormData({...formData, age: parseFloat(e.target.value)})}
+                placeholder="Ej: 3"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="weight">Peso (kg)</Label>
+              <Input
+                id="weight"
+                type="number"
+                value={formData.weight}
+                onChange={(e) => setFormData({...formData, weight: parseFloat(e.target.value)})}
+                placeholder="Ej: 25"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="color">Color</Label>
+              <Input
+                id="color"
+                value={formData.color}
+                onChange={(e) => setFormData({...formData, color: e.target.value})}
+                placeholder="Ej: Café con blanco"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="owner_phone">Teléfono del Dueño</Label>
+              <Input
+                id="owner_phone"
+                value={formData.owner_phone}
+                onChange={(e) => setFormData({...formData, owner_phone: e.target.value})}
+                placeholder="Ej: +56912345678"
+              />
+            </div>
+
+            <div className="md:col-span-2 space-y-2">
+              <Label htmlFor="photo_url">URL de Foto</Label>
+              <Input
+                id="photo_url"
+                value={formData.photo_url}
+                onChange={(e) => setFormData({...formData, photo_url: e.target.value})}
+                placeholder="https://ejemplo.com/foto.jpg"
+              />
+            </div>
+
+            <div className="md:col-span-2 space-y-2">
+              <Label htmlFor="owner_address">Dirección</Label>
+              <Input
+                id="owner_address"
+                value={formData.owner_address}
+                onChange={(e) => setFormData({...formData, owner_address: e.target.value})}
+                placeholder="Ej: Av. Principal 123, Santiago"
+              />
+            </div>
+
+            <div className="md:col-span-2 space-y-2">
+              <Label htmlFor="medical_notes">Notas Médicas</Label>
+              <Textarea
+                id="medical_notes"
+                value={formData.medical_notes}
+                onChange={(e) => setFormData({...formData, medical_notes: e.target.value})}
+                placeholder="Alergias, medicamentos, etc."
+                className="h-24"
+              />
+            </div>
+          </div>
+        </CardContent>
+        <CardFooter className="flex justify-end gap-3 p-6 border-t border-slate-200/60">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onCancel}
+            disabled={isLoading}
+          >
+            <X className="w-4 h-4 mr-2" />
+            Cancelar
+          </Button>
+          <Button
+            type="submit"
+            disabled={isLoading}
+            className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600"
+          >
+            <Save className="w-4 h-4 mr-2" />
+            {isLoading ? 'Guardando...' : 'Guardar'}
+          </Button>
+        </CardFooter>
+      </form>
+    </Card>
+  );
+}

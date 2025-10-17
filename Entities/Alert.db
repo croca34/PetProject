@@ -1,0 +1,63 @@
+{
+  "name": "Alert",
+  "type": "object",
+  "properties": {
+    "pet_id": {
+      "type": "string",
+      "description": "ID de la mascota"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "geofence_exit",
+        "geofence_enter",
+        "low_battery",
+        "signal_lost",
+        "manual"
+      ],
+      "description": "Tipo de alerta"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ],
+      "description": "Nivel de severidad"
+    },
+    "title": {
+      "type": "string",
+      "description": "Título de la alerta"
+    },
+    "message": {
+      "type": "string",
+      "description": "Mensaje de la alerta"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Ubicación donde ocurrió"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Ubicación donde ocurrió"
+    },
+    "acknowledged": {
+      "type": "boolean",
+      "default": false,
+      "description": "Si fue reconocida por el usuario"
+    },
+    "acknowledged_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Cuándo fue reconocida"
+    }
+  },
+  "required": [
+    "pet_id",
+    "type",
+    "severity",
+    "title",
+    "message"
+  ]
+}

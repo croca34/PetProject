@@ -1,0 +1,80 @@
+import React from "react";
+import { Marker, Popup } from "react-leaflet";
+import L from "leaflet";
+import { Badge } from "@/components/ui/badge";
+
+const createCustomIcon = (status) => {
+  const color = status === 'safe' ? '#10b981' : status === 'alert' ? '#f97316' : '#ef4444';
+  return L.divIcon({
+    className: 'custom-marker',
+    html: `
+      <div style="
+        width: 40px;
+        height: 40px;
+        background: ${color};
+        border: 4px solid white;
+        border-radius: 50%;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+      ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10-4.48-10-10-10zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+        </svg>
+      </div>
+    `,
+    iconSize: [40, 40],
+    iconAnchor: [20, 20],
+  });
+};
+
+export default function PetMarker({ pet, onClick }) {
+  if (!pet.current_latitude || !pet.current_longitude) return null;
+
+  return (
+    <Marker 
+      position={[pet.current_latitude, pet.current_longitude]}
+      icon={createCustomIcon(pet.status)}
+      eventHandlers={{
+        click: onClick
+      }}
+    >
+      <Popup>
+        <div className="p-2 min-w-[200px]">
+          <h3 className="font-bold text-lg mb-2">{pet.name}</h3>
+          {pet.photo_url && (
+            <img 
+              src={pet.photo_url} 
+              alt={pet.name}
+              className="w-full h-32 object-cover rounded-lg mb-2"
+            />
+          )}
+          <div className="space-y-2">
+            <div className="flex justify-between">
+              <span className="text-sm text-gray-600">Especie:</span>
+              <span className="text-sm font-semibold capitalize">{pet.species}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-sm text-gray-600">Estado:</span>
+              <Badge className={
+                pet.status === 'safe' ? 'bg-green-500' :
+                pet.status === 'alert' ? 'bg-orange-500' :
+                'bg-red-500'
+              }>
+                {pet.status === 'safe' ? 'Seguro' :
+                 pet.status === 'alert' ? 'Alerta' : 'Perdido'}
+              </Badge>
+            </div>
+            {pet.last_update && (
+              <div className="text-xs text-gray-500 mt-2">
+                Última actualización: {new Date(pet.last_update).toLocaleString('es-CL')}
+              </div>
+            )}
+          </div>
+        </div>
+      </Popup>
+    </Marker>
+  );
+}

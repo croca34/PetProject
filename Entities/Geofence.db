@@ -1,0 +1,48 @@
+{
+  "name": "Geofence",
+  "type": "object",
+  "properties": {
+    "pet_id": {
+      "type": "string",
+      "description": "ID de la mascota"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre de la zona segura"
+    },
+    "center_latitude": {
+      "type": "number",
+      "description": "Latitud del centro"
+    },
+    "center_longitude": {
+      "type": "number",
+      "description": "Longitud del centro"
+    },
+    "radius": {
+      "type": "number",
+      "description": "Radio en metros"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Si la geocerca está activa"
+    },
+    "notify_on_exit": {
+      "type": "boolean",
+      "default": true,
+      "description": "Notificar al salir"
+    },
+    "notify_on_enter": {
+      "type": "boolean",
+      "default": false,
+      "description": "Notificar al entrar"
+    }
+  },
+  "required": [
+    "pet_id",
+    "name",
+    "center_latitude",
+    "center_longitude",
+    "radius"
+  ]
+} 

@@ -1,0 +1,67 @@
+import React from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dog, AlertTriangle, Shield, Activity } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const StatCard = ({ title, value, icon: Icon, color, isLoading }) => (
+  <Card className="overflow-hidden shadow-lg border-slate-200/60 hover:shadow-xl transition-shadow duration-300">
+    <div className={`h-1 ${color}`} />
+    <CardContent className="p-6">
+      {isLoading ? (
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-8 w-16" />
+        </div>
+      ) : (
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-medium text-slate-500">{title}</p>
+            <p className="text-3xl font-bold text-slate-800 mt-2">{value}</p>
+          </div>
+          <div className={`p-4 rounded-2xl bg-gradient-to-br ${color.replace('bg-', 'from-').replace('-500', '-500')} to-transparent bg-opacity-10`}>
+            <Icon className={`w-8 h-8 ${color.replace('bg-', 'text-')}`} />
+          </div>
+        </div>
+      )}
+    </CardContent>
+  </Card>
+);
+
+export default function StatsOverview({ pets, alerts, isLoading }) {
+  const safePets = pets.filter(p => p.status === 'safe').length;
+  const alertPets = pets.filter(p => p.status === 'alert').length;
+  const activeGeofences = pets.filter(p => p.status === 'safe').length;
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <StatCard
+        title="Mascotas Activas"
+        value={pets.length}
+        icon={Dog}
+        color="bg-blue-500"
+        isLoading={isLoading}
+      />
+      <StatCard
+        title="En Zona Segura"
+        value={safePets}
+        icon={Shield}
+        color="bg-green-500"
+        isLoading={isLoading}
+      />
+      <StatCard
+        title="Alertas Activas"
+        value={alerts.length}
+        icon={AlertTriangle}
+        color="bg-orange-500"
+        isLoading={isLoading}
+      />
+      <StatCard
+        title="Con Seguimiento"
+        value={pets.filter(p => p.current_latitude).length}
+        icon={Activity}
+        color="bg-purple-500"
+        isLoading={isLoading}
+      />
+    </div>
+  );
+}

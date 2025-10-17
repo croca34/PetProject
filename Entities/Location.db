@@ -1,0 +1,40 @@
+{
+  "name": "Location",
+  "type": "object",
+  "properties": {
+    "pet_id": {
+      "type": "string",
+      "description": "ID de la mascota"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitud"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitud"
+    },
+    "accuracy": {
+      "type": "number",
+      "description": "Precisión del GPS en metros"
+    },
+    "battery_level": {
+      "type": "number",
+      "description": "Nivel de batería del collar"
+    },
+    "signal_strength": {
+      "type": "number",
+      "description": "Fuerza de señal GSM"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fecha y hora del registro"
+    }
+  },
+  "required": [
+    "pet_id",
+    "latitude",
+    "longitude"
+  ]
+}
